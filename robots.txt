@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://saintbaraka225.github.io/saintbaraka.github.io/sitemap.xml
