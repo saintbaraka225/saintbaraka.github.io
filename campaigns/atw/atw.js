@@ -334,15 +334,6 @@
       }
     }
 
-    function openSoldOut(title, imgSrc){
-      const soOv = document.getElementById("u-so-overlay");
-      const soTitle = document.getElementById("u-so-title");
-      const soImg = document.getElementById("u-so-img");
-      if (soTitle) soTitle.textContent = title;
-      if (soImg && imgSrc) soImg.src = imgSrc;
-      if (soOv) soOv.classList.add("is-open");
-    }
-
     function clearFocus(){
       state.focusedId = null;
       state.targetAngle = null;
@@ -353,51 +344,8 @@
     function focusSat(el){
       state.userInteracted = true;
       if (state.autoTimer){ clearTimeout(state.autoTimer); state.autoTimer = null; }
-      const id = el.getAttribute("data-id");
-      const base = parseFloat(el.getAttribute("data-angle") || "0");
       const href = el.getAttribute("data-href");
-      const so = el.getAttribute("data-so");
-
-      if (href) { window.location.href = href; return; }
-
-      if (state.focusedId === id){
-        if (so) { openSoldOut(so, el.getAttribute("data-sharp")); return; }
-      }
-
-      state.focusedId = id;
-      state.vel = 0;
-      sats.forEach(function(s){ s.classList.toggle("is-focused", s === el); });
-
-      // In orbit mode, glide the piece to front center; in map mode, keep it on its city node!
-      if (state.mode === "orbit"){
-        const desired = Math.PI / 2 - base;
-        const cur = state.angle;
-        const diff = ((desired - cur + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
-        state.targetAngle = cur + diff;
-      }
-
-      const kicker = el.getAttribute("data-kicker") || "";
-      const name = el.getAttribute("data-name") || "";
-      const xof = el.getAttribute("data-xof") || "0";
-      const isSo = !!so;
-
-      if (fcKicker){
-        fcKicker.textContent = kicker;
-        fcKicker.classList.toggle("is-so", isSo);
-      }
-      if (fcName) fcName.textContent = name;
-      if (fcPrice){
-        fcPrice.setAttribute("data-xof", xof);
-        applyCurrency(currentCur);
-      }
-      if (fcCta){
-        fcCta.classList.toggle("is-so", isSo);
-        if (isSo){
-          fcCta.innerHTML = 'SOLD OUT · VOIR';
-          fcCta.onclick = function(){ openSoldOut(so, el.getAttribute("data-sharp")); };
-        }
-      }
-      if (focusEl) focusEl.classList.add("is-open");
+      if (href) window.location.href = href;
     }
 
     // Pointer Drag (also returns from Map mode to Orbit when dragging!)
